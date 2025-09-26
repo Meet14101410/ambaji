@@ -1,0 +1,86 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+// Represents a point of interest
+public class PointOfInterest
+{
+    public string Name { get; set; }
+    public string Type { get; set; }
+    public string Description { get; set; }
+}
+
+// Manages information about Ambaji
+public class AmbajiInfoSystem
+{
+    private Dictionary<string, string> cityFacts;
+    private List<PointOfInterest> pointsOfInterest;
+
+    public AmbajiInfoSystem()
+    {
+        cityFacts = new Dictionary<string, string>
+        {
+            {"Location", "Gujarat, India (close to Rajasthan border)"},
+            {"Population", "Approx. 20,000 (town area)"},
+            {"Known For", "Ambaji Temple, one of the 51 Shakti Peeths, and tribal culture"}
+        };
+
+        pointsOfInterest = new List<PointOfInterest>
+        {
+            new PointOfInterest { Name = "Ambaji Temple", Type = "Religious Site", Description = "A major Shakti Peeth dedicated to Goddess Amba, revered by millions." },
+            new PointOfInterest { Name = "Gabbar Hill", Type = "Pilgrimage Site", Description = "A hill near the temple, believed to be the original seat of the Goddess. Accessible by ropeway." },
+            new PointOfInterest { Name = "Kamakshi Mandir", Type = "Temple Complex", Description = "A temple dedicated to Goddess Kamakshi, featuring various regional temple styles." }
+        };
+    }
+
+    public string GetCityFact(string factName)
+    {
+        if (cityFacts.ContainsKey(factName))
+        {
+            return $"{factName}: {cityFacts[factName]}";
+        }
+        else
+        {
+            return $"Fact not found: {factName}";
+        }
+    }
+
+    public List<PointOfInterest> SearchPointsOfInterest(string searchTerm)
+    {
+        string lowerSearchTerm = searchTerm.ToLower();
+        // Use LINQ for easy filtering
+        return pointsOfInterest.Where(poi => 
+            poi.Name.ToLower().Contains(lowerSearchTerm) || 
+            poi.Type.ToLower().Contains(lowerSearchTerm)
+        ).ToList();
+    }
+}
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var infoSystem = new AmbajiInfoSystem();
+        
+        Console.WriteLine("Ambaji City Facts");
+        Console.WriteLine(infoSystem.GetCityFact("Location"));
+        Console.WriteLine(infoSystem.GetCityFact("Known For"));
+
+        Console.WriteLine("\nSearching for 'Site'");
+        var siteResults = infoSystem.SearchPointsOfInterest("Site");
+        if (siteResults.Any())
+        {
+            foreach (var result in siteResults)
+            {
+                Console.WriteLine($"Name: {result.Name}");
+                Console.WriteLine($"Type: {result.Type}");
+                Console.WriteLine($"Description: {result.Description}");
+                Console.WriteLine("------------------------");
+            }
+        }
+        else
+        {
+            Console.WriteLine("No matching points of interest found.");
+        }
+    }
+}
