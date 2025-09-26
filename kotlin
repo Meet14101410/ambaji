@@ -1,0 +1,55 @@
+data class PointOfInterest(
+    val name: String,
+    val type: String,
+    val description: String
+)
+
+class AmbajiInfoSystem {
+    private val cityFacts = mapOf(
+        "Location" to "Gujarat, India (close to Rajasthan border)",
+        "Population" to "Approx. 20,000 (town area)",
+        "Known For" to "Ambaji Temple, one of the 51 Shakti Peeths, and tribal culture"
+    )
+
+    private val pointsOfInterest = listOf(
+        PointOfInterest("Ambaji Temple", "Religious Site", "A major Shakti Peeth dedicated to Goddess Amba, revered by millions."),
+        PointOfInterest("Gabbar Hill", "Pilgrimage Site", "A hill near the temple, believed to be the original seat of the Goddess. Accessible by ropeway."),
+        PointOfInterest("Kamakshi Mandir", "Temple Complex", "A temple dedicated to Goddess Kamakshi, featuring various regional temple styles.")
+    )
+
+    fun getCityFact(factName: String): String {
+        return cityFacts[factName]?.let {
+            "$factName: $it" // Use 'let' for safe access and formatting
+        } ?: "Fact not found: $factName"
+    }
+
+    fun searchPointsOfInterest(searchTerm: String): List<PointOfInterest> {
+        val lowerSearchTerm = searchTerm.lowercase()
+        // Use 'filter' for concise search logic
+        return pointsOfInterest.filter {
+            it.name.lowercase().contains(lowerSearchTerm) ||
+            it.type.lowercase().contains(lowerSearchTerm)
+        }
+    }
+}
+
+fun main() {
+    val infoSystem = AmbajiInfoSystem()
+
+    println("Ambaji City Facts")
+    println(infoSystem.getCityFact("Location"))
+    println(infoSystem.getCityFact("Known For"))
+
+    println("\nSearching for 'Religious'")
+    val religiousResults = infoSystem.searchPointsOfInterest("Religious")
+    if (religiousResults.isNotEmpty()) {
+        religiousResults.forEach {
+            println("Name: ${it.name}")
+            println("Type: ${it.type}")
+            println("Description: ${it.description}")
+            println("------------------------")
+        }
+    } else {
+        println("No matching points of interest found.")
+    }
+}
