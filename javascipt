@@ -1,0 +1,63 @@
+class AmbajiInfoSystem {
+    constructor() {
+        this.cityFacts = {
+            "Location": "Gujarat, India (close to Rajasthan border)",
+            "Population": "Approx. 20,000 (town area)",
+            "Known For": "Ambaji Temple, one of the 51 Shakti Peeths, and tribal culture"
+        };
+        
+        this.pointsOfInterest = [
+            {
+                name: "Ambaji Temple",
+                type: "Religious Site",
+                description: "A major Shakti Peeth dedicated to Goddess Amba, revered by millions."
+            },
+            {
+                name: "Gabbar Hill",
+                type: "Pilgrimage Site",
+                description: "A hill near the temple, believed to be the original seat of the Goddess. Accessible by ropeway."
+            },
+            {
+                name: "Kamakshi Mandir",
+                type: "Temple Complex",
+                description: "A temple dedicated to Goddess Kamakshi, featuring various regional temple styles."
+            }
+        ];
+    }
+
+    getCityFact(factName) {
+        if (this.cityFacts.hasOwnProperty(factName)) {
+            return `${factName}: ${this.cityFacts[factName]}`;
+        } else {
+            return `Fact not found: ${factName}`;
+        }
+    }
+
+    searchPointsOfInterest(searchTerm) {
+        const lowerSearchTerm = searchTerm.toLowerCase();
+        // Use filter to find matching points of interest
+        return this.pointsOfInterest.filter(poi =>
+            poi.name.toLowerCase().includes(lowerSearchTerm) ||
+            poi.type.toLowerCase().includes(lowerSearchTerm)
+        );
+    }
+}
+
+const infoSystem = new AmbajiInfoSystem();
+
+console.log("Ambaji City Facts");
+console.log(infoSystem.getCityFact("Location"));
+console.log(infoSystem.getCityFact("Known For"));
+
+console.log("\nSearching for 'Hill'");
+const hillResults = infoSystem.searchPointsOfInterest("Hill");
+if (hillResults.length > 0) {
+    hillResults.forEach(result => {
+        console.log(`Name: ${result.name}`);
+        console.log(`Type: ${result.type}`);
+        console.log(`Description: ${result.description}`);
+        console.log("------------------------");
+    });
+} else {
+    console.log("No matching points of interest found.");
+}
